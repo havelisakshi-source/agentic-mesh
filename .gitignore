@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# Docker
+pgdata/
+qdrant_data/
+redis_data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
