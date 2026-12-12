@@ -8,6 +8,7 @@ function headers() {
   const token = getToken()
   return {
     'content-type': 'application/json',
+    'ngrok-skip-browser-warning': 'true', // <--- ADD THIS LINE
     ...(token ? { Authorization: `Bearer ${token}` } : {})
   }
 }

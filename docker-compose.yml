@@ -29,6 +29,8 @@ services:
   backend:
     build: 
       context: ./backend
+    ports:                      # <--- ADD THESE TWO LINES
+      - "8000:8000"  
     environment:
       - DATABASE_URL=postgresql+asyncpg://mesh:mesh@postgres:5432/mesh
       - REDIS_URL=redis://redis:6379/0
