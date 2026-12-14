@@ -27,18 +27,16 @@ services:
       - qdrant_data:/qdrant/storage
 
   backend:
-    build: 
+    build:
       context: ./backend
-    ports:                      # <--- ADD THESE TWO LINES
-      - "8000:8000"  
+    ports:
+      - "8000:8000"
     environment:
       - DATABASE_URL=postgresql+asyncpg://mesh:mesh@postgres:5432/mesh
       - REDIS_URL=redis://redis:6379/0
       - QDRANT_URL=http://qdrant:6333
       - APP_SECRET_KEY=super-secret-production-key-change-me
-      # USE YOUR NEW GROQ KEY HERE
       - LLM_PROVIDER=mock
-     # - GROQ_API_KEY=gsk_YOUR_NEW_KEY_HERE
       - GROQ_MODEL=llama3-70b-8192
     depends_on:
       postgres:
